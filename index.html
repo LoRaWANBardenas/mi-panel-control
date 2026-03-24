@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red LoRaWAN Bardenas Reales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8f0000; /* Rojo Node-RED */
+            --map-color: #2b6cb0;     /* Azul profesional para mapas */
+            --bg-color: #f7fafc;
+            --text-color: #2d3748;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-weight: 600;
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            color: #1a202c;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: #718096;
+            font-size: 1.2rem;
+            margin-top: 0;
+            font-weight: 300;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background-color: var(--primary-color);
+        }
+
+        .card.map-card::before {
+            background-color: var(--map-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+            border-color: #cbd5e0;
+        }
+
+        .icon-container {
+            width: 90px;
+            height: 90px;
+            background-color: #fff5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .map-card .icon-container {
+            background-color: #ebf8ff;
+        }
+
+        .card:hover .icon-container {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .card.map-card:hover .icon-container {
+            background-color: var(--map-color);
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        .card.map-card i {
+            color: var(--map-color);
+        }
+
+        .card:hover i {
+            color: #ffffff;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #718096;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.85rem;
+            color: #a0aec0;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Red LoRaWAN Bardenas Reales</h1>
+        <p>Monitorización y Gestión de Telemetría</p>
+    </header>
+
+    <div class="container">
+        <a href="http://164.90.219.245:1880/dashboard/page1" class="card" target="_blank">
+            <div class="icon-container">
+                <i class="fa-solid fa-satellite-dish"></i>
+            </div>
+            <h3>Nodos Sensores</h3>
+            <p>Estado actual de los dispositivos LoRa en campo y telemetría de red.</p>
+        </a>
+
+        <a href="http://164.90.219.245:1880/dashboard/page2" class="card" target="_blank">
+            <div class="icon-container">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <h3>Ubicación de Dispositivos</h3>
+            <p>Visualización tabular y coordenadas de los últimos puntos reportados.</p>
+        </a>
+
+        <a href="http://164.90.219.245:1880/dashboard/page3" class="card" target="_blank">
+            <div class="icon-container">
+                <i class="fa-solid fa-route"></i>
+            </div>
+            <h3>Seguimiento GPS</h3>
+            <p>Trazado de rutas, historial de movimiento y geocercas activas.</p>
+        </a>
+
+        <a href="http://164.90.219.245:1880/txrxmap/" class="card map-card" target="_blank">
+            <div class="icon-container">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3>Mapa TX/RX</h3>
+            <p>Análisis geográfico de cobertura LoRaWAN y gateways.</p>
+        </a>
+    </div>
+
+    <footer>
+         <i class="fa-solid fa-microchip"></i> Node-RED Infrastructure | Bardenas Reales Proyecto IoT
+    </footer>
+
+</body>
+</html>
